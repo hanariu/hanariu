@@ -28,3 +28,15 @@ import (
 protons.CSS() + atoms.CSS() + molecules.CSS()   // all style.css files concatenated
 protons.Styles, atoms.Styles, molecules.Styles  // embed.FS, e.g. http.FileServerFS(atoms.Styles)
 ```
+
+### Only the CSS you use
+
+`hanariu-css` scans your app's Go files, follows their imports through the library, and collects the `style.css` of every component you use. Components used by other components count too, e.g. `molecules/alert` → `atoms/buttonlink` → `protons/iconbutton`. Dependencies are listed before the components that use them. Run it from your app's module after `templ generate`, because it reads the imports from the generated `*_templ.go` files:
+
+```sh
+go run github.com/hanariu/hanariu/cmd/hanariu-css                            # list the style.css paths
+go run github.com/hanariu/hanariu/cmd/hanariu-css -o web/hanariu.css         # @import entry for esbuild / Vite
+go run github.com/hanariu/hanariu/cmd/hanariu-css -bundle -o web/hanariu.css # one plain CSS file
+```
+
+It finds the library with `go list -m`, so `replace` directives, `go.work` and the module cache all work. Add `-v` to print the packages it reached.
