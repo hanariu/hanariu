@@ -1,36 +1,43 @@
-package hanariu
+package formpickerdate
 
 import (
 	"github.com/hanariu/hanariu/pkg/hanariu"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
-	atoms "github.com/hanariu/hanariu/pkg/hanariu/atoms"
+	dropdown "github.com/hanariu/hanariu/pkg/hanariu/atoms/dropdown"
+	forminput "github.com/hanariu/hanariu/pkg/hanariu/atoms/forminput"
+	modal "github.com/hanariu/hanariu/pkg/hanariu/atoms/modal"
 	icons "github.com/hanariu/hanariu/pkg/hanariu/icons"
+	floating "github.com/hanariu/hanariu/pkg/hanariu/protons/floating"
+	icon "github.com/hanariu/hanariu/pkg/hanariu/protons/icon"
 )
 
+var formPickerDateStyles = hanariu.Boson{
+	"icon": "hn-form-picker-date__icon",
+}
+
 templ FormPickerDate() {
-	@protons.Floating(&protons.FloatingBosons{Type: "dropdown"}) {
-		@atoms.FormInputField(&atoms.FormInputFieldBosons{
+	@floating.Floating(&floating.FloatingBosons{Type: "dropdown"}) {
+		@forminput.FormInputField(&forminput.FormInputFieldBosons{
 			Attrs: hanariu.Attrs{
 				"data-x-bind": "{ 'data-x-on:click'() { if ($store.mobile.on) { $store.overlay.show('modal') } else { open = ! open } } }",
 				"data-x-ref":  "dropdown",
 			},
 		}) {
-			<div class="w-10 flex items-center justify-center cursor-pointer">
-				@protons.Icon(&protons.IconBosons{
+			<div class={ formPickerDateStyles["icon"] }>
+				@icon.Icon(&icon.IconBosons{
 					Color: "secondary",
 					Size:  "sm",
 				}) {
 					@icons.IconCalendar()
 				}
 			</div>
-			@atoms.FormInput(&atoms.FormInputBosons{
+			@forminput.FormInput(&forminput.FormInputBosons{
 				Attrs: hanariu.Attrs{
 					"readonly": "",
 				},
 			})
 		}
 		<template data-x-if="!$store.mobile.on">
-			@atoms.Dropdown(&atoms.DropdownBosons{}) {
+			@dropdown.Dropdown(&dropdown.DropdownBosons{}) {
 				<div data-x-data="datepicker">
 					<div data-x-show="initial">
 						Content initial <span data-x-on:click="toggle">true</span>
@@ -50,7 +57,7 @@ templ FormPickerDate() {
 			}
 		</template>
 		<template data-x-if="$store.mobile.on">
-			@atoms.Modal(&atoms.ModalBosons{}) {
+			@modal.Modal(&modal.ModalBosons{}) {
 				Some content
 			}
 		</template>

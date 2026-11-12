@@ -1,0 +1,54 @@
+.hn-dropdown {
+  position: absolute;
+  z-index: 40;
+  width: max-content;
+  border: 1px solid color-mix(in oklab, var(--color-secondary-200) 75%, transparent);
+  border-radius: 0.375rem;
+  background-color: #fff;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.dark .hn-dropdown {
+  border-color: color-mix(in oklab, var(--color-primary-950) 40%, transparent);
+  background-color: var(--color-primary-900);
+}
+
+.hn-dropdown__body {
+  border-radius: 0.375rem;
+  background-color: #fff;
+}
+
+.dark .hn-dropdown__body {
+  background-color: var(--color-primary-900);
+}
+
+.hn-dropdown__arrow {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #fff;
+  transform: rotate(45deg);
+}
+
+.dark .hn-dropdown__arrow {
+  background-color: var(--color-primary-900);
+}
+
+/* Alpine x-transition states */
+.hn-dropdown--enter {
+  transition: opacity 100ms cubic-bezier(0, 0, 0.2, 1), transform 100ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.hn-dropdown--leave {
+  transition: opacity 75ms cubic-bezier(0.4, 0, 1, 1), transform 75ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+.hn-dropdown--hidden {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.hn-dropdown--visible {
+  opacity: 1;
+  transform: scale(1);
+}

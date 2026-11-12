@@ -1,0 +1,26 @@
+.hn-form-label {
+  display: block;
+  color: var(--color-secondary-700);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.dark .hn-form-label {
+  color: var(--color-primary-300);
+}
+
+.hn-form-label[data-pointer] {
+  cursor: pointer;
+}
+
+.hn-form-label__optional {
+  color: var(--color-secondary-700);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+}
+
+.dark .hn-form-label__optional {
+  color: var(--color-primary-200);
+}

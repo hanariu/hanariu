@@ -1,8 +1,8 @@
-package hanariu
+package modal
 
 import (
 	"github.com/hanariu/hanariu/pkg/hanariu"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
+	overlay "github.com/hanariu/hanariu/pkg/hanariu/protons/overlay"
 )
 
 type ModalBosons struct {
@@ -13,20 +13,23 @@ type ModalBosons struct {
 }
 
 var modalStyles = hanariu.Boson{
-	"modal":            "relative w-auto h-auto",
-	"main":             "fixed inset-0 bottom-0 z-[99] flex items-center justify-center w-full",
-	"container":        "flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0",
-	"containerPreview": "flex min-h-full items-end justify-center text-center sm:items-center p-0",
-	"content":          "relative flex flex-col gap-6 transform overflow-hidden rounded-lg bg-secondary-50 dark:bg-primary-900 text-left shadow-xl transition-all",
-	"width":            "w-full max-w-sm",
-	"widthAuto":        "w-auto",
+	"default":   "hn-modal",
+	"layer":     "hn-modal__layer",
+	"container": "hn-modal__container",
+	"content":   "hn-modal__content",
+	"enter":     "hn-modal--enter",
+	"leave":     "hn-modal--leave",
+	"hidden":    "hn-modal--hidden",
+	"visible":   "hn-modal--visible",
 }
 
 func modalContent(props *ModalBosons) templ.Component {
-	classes := getModalContentClasses(props.WidthAuto)
 	attrs := make(hanariu.Attrs)
+	if props.WidthAuto {
+		attrs["data-width-auto"] = ""
+	}
 	if !props.Preview {
-		var bind = "{['data-x-transition:enter']: 'ease-out duration-300',['data-x-transition:enter-start']: 'opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95',['data-x-transition:enter-end']: 'opacity-100 translate-y-0 sm:scale-100',['data-x-transition:leave']: 'ease-in duration-200',['data-x-transition:leave-start']: 'opacity-100 translate-y-0 sm:scale-100',['data-x-transition:leave-end']: 'opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95'"
+		var bind = "{['data-x-transition:enter']: '" + modalStyles["enter"] + "',['data-x-transition:enter-start']: '" + modalStyles["hidden"] + "',['data-x-transition:enter-end']: '" + modalStyles["visible"] + "',['data-x-transition:leave']: '" + modalStyles["leave"] + "',['data-x-transition:leave-start']: '" + modalStyles["visible"] + "',['data-x-transition:leave-end']: '" + modalStyles["hidden"] + "'"
 		if !props.Blocked {
 			bind += ", ['data-x-on:click.outside']() { $store.overlay.close()}"
 		}
@@ -35,12 +38,12 @@ func modalContent(props *ModalBosons) templ.Component {
 		attrs["data-x-bind"] = bind
 	}
 
-	return hanariu.CreateComponent("div", classes, attrs, false)
+	return hanariu.CreateComponent("div", modalStyles["content"], attrs, false)
 }
 
 templ Modal(props *ModalBosons) {
 	if props.Preview {
-		<div class={ modalStyles["containerPreview"] }>
+		<div class={ modalStyles["container"] } data-preview>
 			@modalContent(props) {
 				{ children... }
 			}
@@ -48,16 +51,16 @@ templ Modal(props *ModalBosons) {
 	} else {
 		<div
 			data-x-data
-			data-x-bind={ "{['data-x-on:keydown.escape.window']() { $store.overlay.close() }, ['data-x-bind:class']() { $store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, ModalBosons{}) + "' ? 'z-40' : '' }}" }
-			class={ modalStyles["modal"] }
+			data-x-bind={ "{['data-x-on:keydown.escape.window']() { $store.overlay.close() }, ['data-x-bind:data-open']() { return $store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, ModalBosons{}) + "' }}" }
+			class={ modalStyles["default"] }
 		>
 			<template data-x-teleport="body">
 				<div
-					class={ modalStyles["main"] }
+					class={ modalStyles["layer"] }
 					data-x-cloak
 					data-x-show={ "$store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, ModalBosons{}) + "'" }
 				>
-					@protons.Overlay(&protons.OverlayBosons{})
+					@overlay.Overlay(&overlay.OverlayBosons{})
 					<div class={ modalStyles["container"] } data-x-show={ "$store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, ModalBosons{}) + "'" }>
 						@modalContent(props) {
 							{ children... }
@@ -67,14 +70,4 @@ templ Modal(props *ModalBosons) {
 			</template>
 		</div>
 	}
-}
-
-func getModalContentClasses(widthauto bool) string {
-	var modalContentClasses = modalStyles["content"]
-	if widthauto {
-		modalContentClasses += " " + modalStyles["widthAuto"]
-	} else {
-		modalContentClasses += " " + modalStyles["width"]
-	}
-	return modalContentClasses
 }

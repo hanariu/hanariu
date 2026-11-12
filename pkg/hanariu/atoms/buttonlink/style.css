@@ -1,0 +1,58 @@
+.hn-button-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.125rem;
+  background: transparent;
+  color: color-mix(in oklab, var(--hn-button-link-fg) 95%, transparent);
+  font-family: inherit;
+  font-size: var(--hn-button-link-font);
+  font-weight: 600;
+  line-height: var(--hn-button-link-line);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hn-button-link:not([data-disabled]):hover {
+  color: var(--hn-button-link-hover);
+}
+
+.hn-button-link[data-disabled] {
+  color: var(--hn-button-link-disabled);
+  cursor: default;
+}
+
+.hn-button-link[data-reverse] {
+  flex-direction: row-reverse;
+}
+
+.hn-button-link[data-full] {
+  width: 100%;
+}
+
+/* sizes */
+.hn-button-link[data-size="xs"] { --hn-button-link-font: 0.75rem;  --hn-button-link-line: 1rem; }
+.hn-button-link[data-size="sm"] { --hn-button-link-font: 0.875rem; --hn-button-link-line: 1.25rem; }
+.hn-button-link[data-size="md"] { --hn-button-link-font: 1rem;     --hn-button-link-line: 1.5rem; }
+.hn-button-link[data-size="lg"] { --hn-button-link-font: 1.125rem; --hn-button-link-line: 1.75rem; }
+.hn-button-link[data-size="xl"] { --hn-button-link-font: 1.25rem;  --hn-button-link-line: 1.75rem; }
+
+/* colors */
+.hn-button-link[data-color="primary"]   { --hn-button-link-fg: var(--color-primary-700);   --hn-button-link-hover: var(--color-primary-800);   --hn-button-link-disabled: color-mix(in oklab, var(--color-primary-700) 50%, transparent); }
+.hn-button-link[data-color="secondary"] { --hn-button-link-fg: var(--color-secondary-700); --hn-button-link-hover: var(--color-secondary-800); --hn-button-link-disabled: color-mix(in oklab, var(--color-secondary-700) 50%, transparent); }
+.hn-button-link[data-color="warning"]   { --hn-button-link-fg: var(--color-warning-700);   --hn-button-link-hover: var(--color-warning-800);   --hn-button-link-disabled: color-mix(in oklab, var(--color-warning-700) 50%, transparent); }
+.hn-button-link[data-color="danger"]    { --hn-button-link-fg: var(--color-danger-700);    --hn-button-link-hover: var(--color-danger-800);    --hn-button-link-disabled: color-mix(in oklab, var(--color-danger-700) 50%, transparent); }
+.hn-button-link[data-color="success"]   { --hn-button-link-fg: var(--color-success-700);   --hn-button-link-hover: var(--color-success-800);   --hn-button-link-disabled: color-mix(in oklab, var(--color-success-700) 50%, transparent); }
+.hn-button-link[data-color="info"]      { --hn-button-link-fg: var(--color-info-700);      --hn-button-link-hover: var(--color-info-800);      --hn-button-link-disabled: color-mix(in oklab, var(--color-info-700) 50%, transparent); }
+
+.dark .hn-button-link[data-color="primary"]   { --hn-button-link-fg: var(--color-primary-200);   --hn-button-link-hover: var(--color-primary-50);   --hn-button-link-disabled: color-mix(in oklab, var(--color-primary-500) 50%, transparent); }
+.dark .hn-button-link[data-color="secondary"] { --hn-button-link-fg: var(--color-secondary-200); --hn-button-link-hover: var(--color-secondary-50); --hn-button-link-disabled: color-mix(in oklab, var(--color-secondary-500) 50%, transparent); }
+.dark .hn-button-link[data-color="warning"]   { --hn-button-link-fg: var(--color-warning-200);   --hn-button-link-hover: var(--color-warning-50);   --hn-button-link-disabled: color-mix(in oklab, var(--color-warning-500) 50%, transparent); }
+.dark .hn-button-link[data-color="danger"]    { --hn-button-link-fg: var(--color-danger-200);    --hn-button-link-hover: var(--color-danger-50);    --hn-button-link-disabled: color-mix(in oklab, var(--color-danger-500) 50%, transparent); }
+.dark .hn-button-link[data-color="success"]   { --hn-button-link-fg: var(--color-success-200);   --hn-button-link-hover: var(--color-success-50);   --hn-button-link-disabled: color-mix(in oklab, var(--color-success-500) 50%, transparent); }
+.dark .hn-button-link[data-color="info"]      { --hn-button-link-fg: var(--color-info-200);      --hn-button-link-hover: var(--color-info-50);      --hn-button-link-disabled: color-mix(in oklab, var(--color-info-500) 50%, transparent); }

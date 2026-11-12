@@ -1,0 +1,125 @@
+.hn-button-descriptive {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-secondary-200);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 150ms, border-color 150ms, box-shadow 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hn-button-descriptive:hover {
+  border-color: color-mix(in oklab, var(--color-primary-600) 80%, transparent);
+  color: var(--color-primary-700);
+}
+
+.hn-button-descriptive:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-secondary-50), 0 0 0 4px var(--color-primary-500);
+}
+
+.dark .hn-button-descriptive {
+  border-color: color-mix(in oklab, var(--color-primary-700) 80%, transparent);
+}
+
+.dark .hn-button-descriptive:hover {
+  border-color: color-mix(in oklab, var(--color-primary-500) 80%, transparent);
+  color: var(--color-primary-50);
+}
+
+.dark .hn-button-descriptive:focus {
+  box-shadow: 0 0 0 2px var(--color-secondary-900), 0 0 0 4px var(--color-primary-500);
+}
+
+.hn-button-descriptive[data-right] {
+  flex-direction: row-reverse;
+}
+
+/* slot: icon next to the text */
+.hn-button-descriptive__slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 0.125rem;
+}
+
+.hn-button-descriptive__icon {
+  width: 2rem;
+  fill: var(--color-primary-500);
+  transition: fill 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hn-button-descriptive:hover .hn-button-descriptive__icon {
+  fill: var(--color-primary-600);
+}
+
+.dark .hn-button-descriptive__icon {
+  fill: var(--color-primary-400);
+}
+
+.dark .hn-button-descriptive:hover .hn-button-descriptive__icon {
+  fill: var(--color-primary-300);
+}
+
+/* content */
+.hn-button-descriptive__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  text-align: left;
+}
+
+.hn-button-descriptive[data-right] .hn-button-descriptive__content {
+  text-align: right;
+}
+
+.hn-button-descriptive[data-reverse] .hn-button-descriptive__content {
+  flex-direction: column-reverse;
+}
+
+.hn-button-descriptive__heading {
+  color: var(--color-primary-600);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.hn-button-descriptive:hover .hn-button-descriptive__heading {
+  color: var(--color-primary-700);
+}
+
+.dark .hn-button-descriptive__heading {
+  color: var(--color-primary-200);
+}
+
+.dark .hn-button-descriptive:hover .hn-button-descriptive__heading {
+  color: var(--color-primary-50);
+}
+
+.hn-button-descriptive__caption {
+  color: var(--color-secondary-500);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+.hn-button-descriptive:hover .hn-button-descriptive__caption {
+  color: var(--color-secondary-600);
+}
+
+.dark .hn-button-descriptive__caption {
+  color: var(--color-primary-300);
+}
+
+.dark .hn-button-descriptive:hover .hn-button-descriptive__caption {
+  color: var(--color-primary-100);
+}

@@ -1,7 +1,13 @@
-package hanariu
+package floating
+
+import hanariu "github.com/hanariu/hanariu/pkg/hanariu"
 
 type FloatingBosons struct {
 	Type string `default:"dropdown"` // dropdown, popover, tooltip
+}
+
+var floatingStyles = hanariu.Boson{
+	"default": "hn-floating",
 }
 
 templ Floating(props *FloatingBosons) {
@@ -9,7 +15,8 @@ templ Floating(props *FloatingBosons) {
 		case "popover":
 			<div
 				data-x-data="popover"
-				class="relative"
+				class={ floatingStyles["default"] }
+				data-type="popover"
 				data-x-on:mouseover="hoverCardEnter()"
 				data-x-on:mouseleave="hoverCardLeave()"
 			>
@@ -18,14 +25,15 @@ templ Floating(props *FloatingBosons) {
 		case "tooltip":
 			<div
 				data-x-data="{ open: false }"
-				class="relative"
+				class={ floatingStyles["default"] }
+				data-type="tooltip"
 				data-x-on:mouseover="open = true"
 				data-x-on:mouseleave="open = false"
 			>
 				{ children... }
 			</div>
 		default:
-			<div data-x-data="{ open: false }" class="relative z-10">
+			<div data-x-data="{ open: false }" class={ floatingStyles["default"] } data-type="dropdown">
 				{ children... }
 			</div>
 	}

@@ -1,0 +1,64 @@
+.hn-radio {
+  --hn-radio-color: var(--color-primary-600);
+  --hn-radio-bg: #fff;
+  --hn-radio-border: var(--color-secondary-300);
+  --hn-radio-ring: var(--color-primary-600);
+  --hn-radio-ring-offset: var(--color-secondary-50);
+
+  appearance: none;
+  print-color-adjust: exact;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hn-radio-border);
+  border-radius: 100%;
+  background-color: var(--hn-radio-bg);
+  background-origin: border-box;
+  user-select: none;
+  cursor: pointer;
+}
+
+.dark .hn-radio {
+  --hn-radio-bg: var(--color-primary-900);
+  --hn-radio-border: var(--color-primary-700);
+  --hn-radio-ring-offset: var(--color-primary-900);
+}
+
+.hn-radio[data-error] {
+  --hn-radio-border: var(--color-danger-600);
+}
+
+.dark .hn-radio[data-error] {
+  --hn-radio-border: var(--color-danger-500);
+  --hn-radio-ring-offset: var(--color-secondary-900);
+}
+
+.hn-radio:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--hn-radio-ring-offset), 0 0 0 4px var(--hn-radio-ring);
+}
+
+.hn-radio[data-error]:focus {
+  --hn-radio-border: var(--color-danger-500);
+  --hn-radio-ring: var(--color-danger-500);
+}
+
+.hn-radio:checked {
+  border-color: transparent;
+  background-color: var(--hn-radio-color);
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hn-radio[data-error]:checked:focus {
+  --hn-radio-ring: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+}

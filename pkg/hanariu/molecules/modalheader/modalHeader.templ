@@ -1,58 +1,47 @@
-package hanariu
+package modalheader
 
 import (
 	"github.com/hanariu/hanariu/pkg/hanariu"
 	icons "github.com/hanariu/hanariu/pkg/hanariu/icons"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
+	icon "github.com/hanariu/hanariu/pkg/hanariu/protons/icon"
 )
 
 var modalHeaderStyles = hanariu.Boson{
-	"default":    "relative w-full gap-4 px-6 pt-6",
-	"horizontal": "flex flex-row",
-	"vertical":   "flex flex-col",
-	"close":      "absolute top-6 right-6",
+	"default":     "hn-modal-header",
+	"hero":        "hn-modal-header__hero",
+	"close":       "hn-modal-header__close",
+	"closeButton": "hn-modal-header__close-button",
+	"closeLabel":  "hn-modal-header__close-label",
+	"content":     "hn-modal-header__content",
+	"title":       "hn-modal-header__title",
+	"msg":         "hn-modal-header__msg",
 }
 
-var modalHeaderContentStyles = hanariu.Boson{
-	"content":       "flex w-full flex-col",
-	"contentCenter": "text-center",
-	"title":         "pr-8 text-lg font-semibold text-secondary-900 dark:text-primary-200/80",
-	"titleLeft":     "pr-8",
-	"titleCenter":   "px-8",
-	"msg":           "pt-1 text-sm font-normal text-secondary-900 dark:text-primary-200/60",
-}
-
+// ModalHeader lays out its children in a row, or in a column when orientation is "vertical".
 templ ModalHeader(orientation string) {
-	<div class={ getModalHeaderClasses(orientation) }>
+	<div class={ modalHeaderStyles["default"] } data-orientation={ getModalHeaderOrientation(orientation) }>
 		{ children... }
 	</div>
 }
 
-func getModalHeaderClasses(orientation string) string {
+func getModalHeaderOrientation(orientation string) string {
 	if orientation == "vertical" {
-		return modalHeaderStyles["default"] + " " + modalHeaderStyles["vertical"]
-	} else {
-		return modalHeaderStyles["default"] + " " + modalHeaderStyles["horizontal"]
+		return "vertical"
 	}
+	return "horizontal"
 }
 
 templ ModalHeaderHero(center bool) {
-	if center {
-		<div class="flex justify-center">
-			{ children... }
-		</div>
-	} else {
-		<div>
-			{ children... }
-		</div>
-	}
+	<div class={ modalHeaderStyles["hero"] } data-center?={ center }>
+		{ children... }
+	</div>
 }
 
 templ ModalHeaderClose(title string) {
 	<div class={ modalHeaderStyles["close"] }>
-		<button class="inline-flex rounded bg-transparent text-secondary-700 hover:text-secondary-800 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2 ring-offset-secondary-50 dark:ring-offset-primary-900/40 dark:text-primary-300 dark:hover:text-primary-100 dark:focus:ring-primary-800" data-x-bind="{['data-x-on:click']() { $store.overlay.close()}}" title={ title }>
-			<span class="sr-only">{ title }</span>
-			@protons.Icon(&protons.IconBosons{
+		<button class={ modalHeaderStyles["closeButton"] } data-x-bind="{['data-x-on:click']() { $store.overlay.close()}}" title={ title }>
+			<span class={ modalHeaderStyles["closeLabel"] }>{ title }</span>
+			@icon.Icon(&icon.IconBosons{
 				Size:  "sm",
 				Color: "current",
 			}) {
@@ -62,31 +51,14 @@ templ ModalHeaderClose(title string) {
 	</div>
 }
 
+// ModalHeaderContent renders the title and message; align "center" centers them.
 templ ModalHeaderContent(title, align string) {
-	<div class={ getModalHeaderContentClasess(align) }>
-		<div class={ getModalHeaderTitleClasess(align) }>
+	<div class={ modalHeaderStyles["content"] } data-center?={ align == "center" }>
+		<div class={ modalHeaderStyles["title"] }>
 			{ title }
 		</div>
-		<div class={ modalHeaderContentStyles["msg"] }>
+		<div class={ modalHeaderStyles["msg"] }>
 			{ children... }
 		</div>
 	</div>
-}
-
-func getModalHeaderContentClasess(align string) string {
-	var classes = modalHeaderContentStyles["content"]
-	if align == "center" {
-		classes += " " + modalHeaderContentStyles["contentCenter"]
-	}
-	return classes
-}
-
-func getModalHeaderTitleClasess(align string) string {
-	var classes = modalHeaderContentStyles["title"]
-	if align == "center" {
-		classes += " " + modalHeaderContentStyles["titleCenter"]
-	} else {
-		classes += " " + modalHeaderContentStyles["titleLeft"]
-	}
-	return classes
 }

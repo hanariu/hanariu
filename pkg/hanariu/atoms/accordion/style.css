@@ -1,0 +1,7 @@
+.hn-accordion > :not([hidden]) ~ :not([hidden]) {
+  border-top: 1px solid var(--color-secondary-300);
+}
+
+.dark .hn-accordion > :not([hidden]) ~ :not([hidden]) {
+  border-top-color: color-mix(in oklab, var(--color-primary-400) 20%, transparent);
+}

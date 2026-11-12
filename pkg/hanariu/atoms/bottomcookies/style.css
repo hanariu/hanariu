@@ -1,0 +1,59 @@
+.hn-bottom-cookies {
+  position: relative;
+  width: auto;
+  height: auto;
+}
+
+.hn-bottom-cookies[data-open] {
+  z-index: 40;
+}
+
+.hn-bottom-cookies__layer {
+  position: fixed;
+  bottom: 0;
+  z-index: 40;
+  width: 100%;
+}
+
+.hn-bottom-cookies__content {
+  position: absolute;
+  bottom: 0;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.hn-bottom-cookies__sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  background-color: #fff;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.dark .hn-bottom-cookies__sheet {
+  background-color: var(--color-primary-900);
+}
+
+/* Alpine x-transition states */
+.hn-bottom-cookies--enter {
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hn-bottom-cookies--hidden {
+  transform: translateY(100%);
+}
+
+.hn-bottom-cookies--visible {
+  transform: translateY(0);
+}
+
+@media (min-width: 40rem) {
+  .hn-bottom-cookies--enter {
+    transition-duration: 300ms;
+  }
+}

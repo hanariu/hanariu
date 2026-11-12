@@ -1,0 +1,9 @@
+.hn-form-field {
+  display: flex;
+}
+
+.hn-form-field[data-template="vertical"]   { flex-direction: column; gap: 0.25rem; }
+.hn-form-field[data-template="horizontal"] { flex-direction: row;    gap: 0.75rem; }
+.hn-form-field[data-template="radio"]      { flex-direction: row;    gap: 0.75rem; }
+.hn-form-field[data-template="toggle"]     { flex-direction: row;    gap: 0.75rem; }
+.hn-form-field[data-template="checkbox"]   { flex-direction: column; gap: 0.75rem; }

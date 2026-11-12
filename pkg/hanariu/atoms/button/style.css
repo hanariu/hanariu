@@ -1,0 +1,253 @@
+/*
+ * Each color sets a palette (--hn-button-50 … -900); the variants below
+ * (solid, light, outline, each with a disabled state) pick shades from it.
+ */
+.hn-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--hn-button-py) var(--hn-button-px);
+  border: 1px solid var(--hn-button-border, transparent);
+  border-radius: 0.375rem;
+  background-color: var(--hn-button-bg, transparent);
+  color: var(--hn-button-fg);
+  box-shadow: var(--hn-button-shadow, 0 0 #0000);
+  font-family: inherit;
+  font-size: var(--hn-button-font);
+  font-weight: 500;
+  line-height: var(--hn-button-line);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hn-button:not([data-disabled]):hover {
+  background-color: var(--hn-button-bg-hover);
+}
+
+.hn-button:not([data-disabled]):focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-secondary-50), 0 0 0 4px var(--hn-button-500), var(--hn-button-shadow, 0 0 #0000);
+}
+
+.dark .hn-button:not([data-disabled]):focus {
+  box-shadow: 0 0 0 2px var(--color-secondary-900), 0 0 0 4px var(--hn-button-500), var(--hn-button-shadow, 0 0 #0000);
+}
+
+.hn-button[data-disabled] {
+  cursor: default;
+}
+
+.hn-button[data-reverse] {
+  flex-direction: row-reverse;
+}
+
+.hn-button[data-full] {
+  width: 100%;
+}
+
+.hn-button[data-size="xs"] {
+  border-radius: 0.25rem;
+}
+
+.hn-button[data-rounded] {
+  border-radius: 9999px;
+}
+
+/* sizes */
+.hn-button[data-size="xs"] { --hn-button-px: 0.75rem; --hn-button-py: 0.5rem;  --hn-button-font: 0.875rem; --hn-button-line: 1rem; }
+.hn-button[data-size="sm"] { --hn-button-px: 1rem;    --hn-button-py: 0.5rem;  --hn-button-font: 1rem;     --hn-button-line: 1.5rem; }
+.hn-button[data-size="md"] { --hn-button-px: 1.5rem;  --hn-button-py: 0.75rem; --hn-button-font: 1rem;     --hn-button-line: 1.5rem; }
+.hn-button[data-size="lg"] { --hn-button-px: 2rem;    --hn-button-py: 0.75rem; --hn-button-font: 1.125rem; --hn-button-line: 1.75rem; }
+.hn-button[data-size="xl"] { --hn-button-px: 2.5rem;  --hn-button-py: 1rem;    --hn-button-font: 1.25rem;  --hn-button-line: 1.75rem; }
+
+@media (min-width: 48rem) {
+  .hn-button[data-size="xs"] { --hn-button-px: 0.625rem; --hn-button-py: 0.375rem; --hn-button-font: 0.75rem;  --hn-button-line: 1rem; }
+  .hn-button[data-size="sm"] { --hn-button-px: 0.75rem;  --hn-button-py: 0.5rem;   --hn-button-font: 0.875rem; --hn-button-line: 1rem; }
+  .hn-button[data-size="md"] { --hn-button-px: 1rem;     --hn-button-py: 0.5rem;   --hn-button-font: 0.875rem; --hn-button-line: 1.25rem; }
+  .hn-button[data-size="lg"] { --hn-button-px: 1rem;     --hn-button-py: 0.5rem;   --hn-button-font: 1rem;     --hn-button-line: 1.5rem; }
+  .hn-button[data-size="xl"] { --hn-button-px: 1.5rem;   --hn-button-py: 0.75rem;  --hn-button-font: 1rem;     --hn-button-line: 1.5rem; }
+}
+
+/* icon only: square padding, font size inherited */
+.hn-button[data-icononly] { --hn-button-font: inherit; --hn-button-line: inherit; }
+.hn-button[data-icononly][data-size="xs"] { --hn-button-px: 0.25rem;  --hn-button-py: 0.25rem; }
+.hn-button[data-icononly][data-size="sm"] { --hn-button-px: 0.375rem; --hn-button-py: 0.375rem; }
+.hn-button[data-icononly][data-size="md"] { --hn-button-px: 0.5rem;   --hn-button-py: 0.5rem; }
+.hn-button[data-icononly][data-size="lg"] { --hn-button-px: 0.5rem;   --hn-button-py: 0.5rem; }
+.hn-button[data-icononly][data-size="xl"] { --hn-button-px: 0.75rem;  --hn-button-py: 0.75rem; }
+
+/* palettes */
+.hn-button[data-color="primary"] {
+  --hn-button-50: var(--color-primary-50);
+  --hn-button-100: var(--color-primary-100);
+  --hn-button-200: var(--color-primary-200);
+  --hn-button-300: var(--color-primary-300);
+  --hn-button-400: var(--color-primary-400);
+  --hn-button-500: var(--color-primary-500);
+  --hn-button-600: var(--color-primary-600);
+  --hn-button-700: var(--color-primary-700);
+  --hn-button-800: var(--color-primary-800);
+  --hn-button-900: var(--color-primary-900);
+}
+
+.hn-button[data-color="secondary"] {
+  --hn-button-50: var(--color-secondary-50);
+  --hn-button-100: var(--color-secondary-100);
+  --hn-button-200: var(--color-secondary-200);
+  --hn-button-300: var(--color-secondary-300);
+  --hn-button-400: var(--color-secondary-400);
+  --hn-button-500: var(--color-secondary-500);
+  --hn-button-600: var(--color-secondary-600);
+  --hn-button-700: var(--color-secondary-700);
+  --hn-button-800: var(--color-secondary-800);
+  --hn-button-900: var(--color-secondary-900);
+}
+
+.hn-button[data-color="warning"] {
+  --hn-button-50: var(--color-warning-50);
+  --hn-button-100: var(--color-warning-100);
+  --hn-button-200: var(--color-warning-200);
+  --hn-button-300: var(--color-warning-300);
+  --hn-button-400: var(--color-warning-400);
+  --hn-button-500: var(--color-warning-500);
+  --hn-button-600: var(--color-warning-600);
+  --hn-button-700: var(--color-warning-700);
+  --hn-button-800: var(--color-warning-800);
+  --hn-button-900: var(--color-warning-900);
+}
+
+.hn-button[data-color="danger"] {
+  --hn-button-50: var(--color-danger-50);
+  --hn-button-100: var(--color-danger-100);
+  --hn-button-200: var(--color-danger-200);
+  --hn-button-300: var(--color-danger-300);
+  --hn-button-400: var(--color-danger-400);
+  --hn-button-500: var(--color-danger-500);
+  --hn-button-600: var(--color-danger-600);
+  --hn-button-700: var(--color-danger-700);
+  --hn-button-800: var(--color-danger-800);
+  --hn-button-900: var(--color-danger-900);
+}
+
+.hn-button[data-color="success"] {
+  --hn-button-50: var(--color-success-50);
+  --hn-button-100: var(--color-success-100);
+  --hn-button-200: var(--color-success-200);
+  --hn-button-300: var(--color-success-300);
+  --hn-button-400: var(--color-success-400);
+  --hn-button-500: var(--color-success-500);
+  --hn-button-600: var(--color-success-600);
+  --hn-button-700: var(--color-success-700);
+  --hn-button-800: var(--color-success-800);
+  --hn-button-900: var(--color-success-900);
+}
+
+.hn-button[data-color="info"] {
+  --hn-button-50: var(--color-info-50);
+  --hn-button-100: var(--color-info-100);
+  --hn-button-200: var(--color-info-200);
+  --hn-button-300: var(--color-info-300);
+  --hn-button-400: var(--color-info-400);
+  --hn-button-500: var(--color-info-500);
+  --hn-button-600: var(--color-info-600);
+  --hn-button-700: var(--color-info-700);
+  --hn-button-800: var(--color-info-800);
+  --hn-button-900: var(--color-info-900);
+}
+
+/* solid */
+.hn-button[data-variant="solid"] {
+  --hn-button-bg: var(--hn-button-600);
+  --hn-button-bg-hover: var(--hn-button-700);
+  --hn-button-fg: var(--hn-button-100);
+  --hn-button-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.hn-button[data-variant="solid"]:is([data-color="warning"], [data-color="success"], [data-color="info"]) {
+  --hn-button-bg: var(--hn-button-700);
+  --hn-button-bg-hover: var(--hn-button-800);
+  --hn-button-fg: var(--hn-button-50);
+}
+
+.hn-button[data-variant="solid"][data-color="danger"] {
+  --hn-button-fg: var(--hn-button-50);
+}
+
+.dark .hn-button[data-variant="solid"]:is([data-color="warning"], [data-color="success"], [data-color="info"]) {
+  --hn-button-fg: var(--hn-button-100);
+}
+
+.hn-button[data-variant="solid"][data-disabled] {
+  --hn-button-bg: var(--hn-button-300);
+  --hn-button-fg: color-mix(in oklab, var(--hn-button-100) 80%, transparent);
+  --hn-button-shadow: none;
+}
+
+.dark .hn-button[data-variant="solid"][data-disabled] {
+  --hn-button-bg: color-mix(in oklab, var(--hn-button-800) 50%, transparent);
+  --hn-button-fg: color-mix(in oklab, var(--hn-button-500) 80%, transparent);
+  --hn-button-border: color-mix(in oklab, var(--hn-button-800) 50%, transparent);
+}
+
+/* light */
+.hn-button[data-variant="light"] {
+  --hn-button-bg: var(--hn-button-100);
+  --hn-button-bg-hover: var(--hn-button-200);
+  --hn-button-fg: var(--hn-button-700);
+}
+
+.dark .hn-button[data-variant="light"] {
+  --hn-button-bg: var(--hn-button-900);
+  --hn-button-bg-hover: color-mix(in oklab, var(--hn-button-900) 40%, transparent);
+  --hn-button-fg: var(--hn-button-200);
+}
+
+.hn-button[data-variant="light"][data-disabled] {
+  --hn-button-bg: var(--hn-button-50);
+  --hn-button-fg: color-mix(in oklab, var(--hn-button-600) 50%, transparent);
+}
+
+.dark .hn-button[data-variant="light"][data-disabled] {
+  --hn-button-bg: color-mix(in oklab, var(--hn-button-900) 50%, transparent);
+  --hn-button-fg: color-mix(in oklab, var(--hn-button-600) 50%, transparent);
+}
+
+/* outline: text rests at 80% and goes full on hover */
+.hn-button[data-variant="outline"] {
+  --hn-button-bg: transparent;
+  --hn-button-bg-hover: color-mix(in oklab, var(--hn-button-100) 40%, transparent);
+  --hn-button-fg: var(--hn-button-700);
+  --hn-button-border: color-mix(in oklab, var(--hn-button-600) 40%, transparent);
+
+  color: color-mix(in oklab, var(--hn-button-fg) 80%, transparent);
+}
+
+.hn-button[data-variant="outline"]:not([data-disabled]):hover {
+  color: var(--hn-button-fg);
+}
+
+.hn-button[data-variant="outline"]:is([data-color="warning"], [data-color="success"], [data-color="info"]) {
+  --hn-button-fg: var(--hn-button-800);
+}
+
+.dark .hn-button[data-variant="outline"] {
+  --hn-button-bg-hover: color-mix(in oklab, var(--hn-button-800) 10%, transparent);
+  --hn-button-fg: var(--hn-button-400);
+  --hn-button-border: color-mix(in oklab, var(--hn-button-500) 40%, transparent);
+}
+
+.hn-button[data-variant="outline"][data-disabled] {
+  --hn-button-border: color-mix(in oklab, var(--hn-button-300) 40%, transparent);
+
+  color: color-mix(in oklab, var(--hn-button-700) 50%, transparent);
+}
+
+.dark .hn-button[data-variant="outline"][data-disabled] {
+  --hn-button-border: color-mix(in oklab, var(--hn-button-800) 40%, transparent);
+}

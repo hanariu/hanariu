@@ -1,19 +1,22 @@
-package hanariu
+package accordion
+
+import "github.com/hanariu/hanariu/pkg/hanariu"
 
 type AccordionBosons struct {
 	Collapse bool
 }
 
+var accordionStyles = hanariu.Boson{
+	"default": "hn-accordion",
+}
+
 templ Accordion(props *AccordionBosons) {
 	if props.Collapse {
-		<div class="divide-y divide-secondary-300 dark:divide-primary-400/20">
+		<div class={ accordionStyles["default"] }>
 			{ children... }
 		</div>
 	} else {
-		<div
-			class="divide-y divide-secondary-300 dark:divide-primary-400/20"
-			data-x-data="{selected: 1}"
-		>
+		<div class={ accordionStyles["default"] } data-x-data="{selected: 1}">
 			{ children... }
 		</div>
 	}

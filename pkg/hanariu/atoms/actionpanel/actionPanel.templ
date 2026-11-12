@@ -1,43 +1,29 @@
-package hanariu
+package actionpanel
 
-import (
-	"github.com/hanariu/hanariu/pkg/hanariu"
-)
+import "github.com/hanariu/hanariu/pkg/hanariu"
 
 type ActionPanelBosons struct {
 	Vertical bool
 }
 
 var actionPanelStyles = hanariu.Boson{
-	"container":  "bg-white dark:bg-primary-900 shadow sm:rounded-lg w-full",
-	"content":    "flex px-4 py-5 sm:p-6 gap-x-4 md:gap-x-20 gap-y-4",
-	"contentCol": "flex-1",
-	"horizontal": "sm:items-center flex-col sm:flex-row",
-	"vertical":   "flex-col",
-	"heading":    "text-lg font-medium leading-6 text-secondary-900 dark:text-primary-100",
-	"caption":    "mt-2 text-sm text-secondary-600 dark:text-primary-300",
+	"default": "hn-action-panel",
+	"content": "hn-action-panel__content",
+	"main":    "hn-action-panel__main",
+	"heading": "hn-action-panel__heading",
+	"caption": "hn-action-panel__caption",
 }
 
 templ ActionPanel(props *ActionPanelBosons) {
-	<div class={ actionPanelStyles["container"] }>
-		<div class={ getActionPanelContentClasses(props.Vertical) }>
+	<div class={ actionPanelStyles["default"] } data-vertical?={ props.Vertical }>
+		<div class={ actionPanelStyles["content"] }>
 			{ children... }
 		</div>
 	</div>
 }
 
-func getActionPanelContentClasses(vertical bool) string {
-	var classes = actionPanelStyles["content"]
-	if vertical {
-		classes += " " + actionPanelStyles["vertical"]
-	} else {
-		classes += " " + actionPanelStyles["horizontal"]
-	}
-	return classes
-}
-
 templ ActionPanelHeading(heading string) {
-	<div class={ actionPanelStyles["contentCol"] }>
+	<div class={ actionPanelStyles["main"] }>
 		<div class={ actionPanelStyles["heading"] }>{ heading }</div>
 		<div class={ actionPanelStyles["caption"] }>
 			{ children... }

@@ -1,0 +1,11 @@
+.hn-form-group {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .hn-form-group[data-template="horizontal"] {
+    grid-auto-flow: column;
+  }
+}

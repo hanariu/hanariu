@@ -1,8 +1,8 @@
-package hanariu
+package bottomsheet
 
 import (
 	"github.com/hanariu/hanariu/pkg/hanariu"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
+	overlay "github.com/hanariu/hanariu/pkg/hanariu/protons/overlay"
 )
 
 type BottomSheetBosons struct {
@@ -12,16 +12,19 @@ type BottomSheetBosons struct {
 }
 
 var bottomSheetStyles = hanariu.Boson{
-	"bottomSheet":    "relative w-auto h-auto",
-	"main":           "absolute inset-0 overflow-hidden",
-	"default":        "fixed inset-0 bottom-0 z-40",
-	"content":        "absolute bottom-0 shadow-xl justify-items-center justify-center items-center w-full",
-	"slideContainer": "h-auto flex flex-col bg-white dark:bg-primary-900 shadow-xl w-full m-auto",
+	"default": "hn-bottom-sheet",
+	"layer":   "hn-bottom-sheet__layer",
+	"main":    "hn-bottom-sheet__main",
+	"content": "hn-bottom-sheet__content",
+	"sheet":   "hn-bottom-sheet__sheet",
+	"enter":   "hn-bottom-sheet--enter",
+	"hidden":  "hn-bottom-sheet--hidden",
+	"visible": "hn-bottom-sheet--visible",
 }
 
 func bottomSheetContent(props *BottomSheetBosons) templ.Component {
 	attrs := make(hanariu.Attrs)
-	var bind = "{['data-x-transition:enter']: 'transform transition ease-in-out duration-200 sm:duration-300',['data-x-transition:enter-start']: 'translate-y-full',['data-x-transition:enter-end']: 'translate-y-0',['data-x-transition:leave']: 'transform transition ease-in-out duration-200 sm:duration-300',['data-x-transition:leave-start']: 'translate-y-0',['data-x-transition:leave-end']: 'translate-y-full'"
+	var bind = "{['data-x-transition:enter']: '" + bottomSheetStyles["enter"] + "',['data-x-transition:enter-start']: '" + bottomSheetStyles["hidden"] + "',['data-x-transition:enter-end']: '" + bottomSheetStyles["visible"] + "',['data-x-transition:leave']: '" + bottomSheetStyles["enter"] + "',['data-x-transition:leave-start']: '" + bottomSheetStyles["visible"] + "',['data-x-transition:leave-end']: '" + bottomSheetStyles["hidden"] + "'"
 	if !props.Blocked {
 		bind += ", ['data-x-on:click.outside']() { $store.overlay.close()}"
 	}
@@ -35,21 +38,21 @@ func bottomSheetContent(props *BottomSheetBosons) templ.Component {
 templ BottomSheet(props *BottomSheetBosons) {
 	<div
 		data-x-data
-		data-x-bind={ "{['data-x-on:keydown.escape.window']() { $store.overlay.close() }, ['data-x-bind:class']() { $store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, BottomSheetBosons{}) + "' ? 'z-40' : '' }}" }
-		class={ bottomSheetStyles["bottomSheet"] }
+		data-x-bind={ "{['data-x-on:keydown.escape.window']() { $store.overlay.close() }, ['data-x-bind:data-open']() { return $store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, BottomSheetBosons{}) + "' }}" }
+		class={ bottomSheetStyles["default"] }
 	>
 		<template data-x-teleport="body">
 			<div
-				class={ bottomSheetStyles["default"] }
+				class={ bottomSheetStyles["layer"] }
 				data-x-show={ "$store.overlay.template === '" + hanariu.GetTagDefault("Id", props.Id, BottomSheetBosons{}) + "'" }
 				data-x-cloak
 			>
 				<div class={ bottomSheetStyles["main"] }>
 					if !props.Sheetonly {
-						@protons.Overlay(&protons.OverlayBosons{})
+						@overlay.Overlay(&overlay.OverlayBosons{})
 					}
 					@bottomSheetContent(props) {
-						<div class={ bottomSheetStyles["slideContainer"] }>
+						<div class={ bottomSheetStyles["sheet"] }>
 							{ children... }
 						</div>
 					}

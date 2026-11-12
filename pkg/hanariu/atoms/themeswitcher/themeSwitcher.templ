@@ -1,21 +1,13 @@
-package hanariu
+package themeswitcher
 
 import (
-	icons "github.com/hanariu/hanariu/pkg/hanariu/icons"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
 	"github.com/hanariu/hanariu/pkg/hanariu"
+	icons "github.com/hanariu/hanariu/pkg/hanariu/icons"
+	icon "github.com/hanariu/hanariu/pkg/hanariu/protons/icon"
 )
 
 var themeSwitcherStyles = hanariu.Boson{
-	"default": "hover:cursor-pointer dark:text-white",
-}
-
-var themeSwitcherSizeStyles = hanariu.Boson{
-	"xs": "w-4 h-4",
-	"sm": "w-6 h-6",
-	"md": "w-8 h-8",
-	"lg": "w-10 h-10",
-	"xl": "w-12 h-12",
+	"default": "hn-theme-switcher",
 }
 
 type ThemeSwitcherBosons struct {
@@ -34,8 +26,8 @@ func (attr *ThemeSwitcherBosons) makeThemeSwitcherAttrs() {
 func ThemeSwitcherBtn(props *ThemeSwitcherBosons) templ.Component {
 	props.Size = hanariu.GetTagDefault("Size", props.Size, ThemeSwitcherBosons{})
 	props.makeThemeSwitcherAttrs()
-	classes := getThemeSwitcherClasses(props)
-	return hanariu.CreateComponent("div", classes, props.Attrs, false)
+	props.Attrs["data-size"] = props.Size
+	return hanariu.CreateComponent("div", themeSwitcherStyles["default"], props.Attrs, false)
 }
 
 templ ThemeSwitcher(props *ThemeSwitcherBosons) {
@@ -47,7 +39,7 @@ templ ThemeSwitcher(props *ThemeSwitcherBosons) {
 			"data-x-bind":  "{ 'data-x-on:click'() { $store.darkMode.toggle() } }",
 		},
 	}) {
-		@protons.Icon(&protons.IconBosons{
+		@icon.Icon(&icon.IconBosons{
 			Color: "current",
 			Size:  "full",
 			Attrs: hanariu.Attrs{
@@ -56,7 +48,7 @@ templ ThemeSwitcher(props *ThemeSwitcherBosons) {
 		}) {
 			@icons.IconMoon()
 		}
-		@protons.Icon(&protons.IconBosons{
+		@icon.Icon(&icon.IconBosons{
 			Color: "current",
 			Size:  "full",
 			Attrs: hanariu.Attrs{
@@ -66,8 +58,4 @@ templ ThemeSwitcher(props *ThemeSwitcherBosons) {
 			@icons.IconSun()
 		}
 	}
-}
-
-func getThemeSwitcherClasses(props *ThemeSwitcherBosons) string {
-	return themeSwitcherStyles["default"] + " " + themeSwitcherSizeStyles[props.Size]
 }

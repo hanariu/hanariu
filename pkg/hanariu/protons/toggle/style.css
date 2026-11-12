@@ -1,0 +1,83 @@
+.hn-toggle {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+/* visually hidden, still focusable and announced */
+.hn-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.hn-toggle__track {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: var(--hn-toggle-width);
+  height: var(--hn-toggle-height);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-color: var(--color-secondary-300);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .hn-toggle__track {
+  background-color: var(--color-primary-900);
+}
+
+.hn-toggle__thumb {
+  position: absolute;
+  left: 0;
+  display: inline-block;
+  width: var(--hn-toggle-thumb);
+  height: var(--hn-toggle-thumb);
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--color-secondary-50);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  transform: translateX(0);
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.dark .hn-toggle__thumb {
+  background-color: var(--color-primary-500);
+}
+
+/* checked */
+.hn-toggle:has(> .hn-toggle__input:checked) > .hn-toggle__track {
+  background-color: var(--color-primary-600);
+}
+
+.hn-toggle:has(> .hn-toggle__input:checked) .hn-toggle__thumb {
+  transform: translateX(var(--hn-toggle-travel));
+}
+
+.dark .hn-toggle:has(> .hn-toggle__input:checked) .hn-toggle__thumb {
+  background-color: var(--color-primary-200);
+}
+
+/* keyboard focus */
+.hn-toggle:has(> .hn-toggle__input:focus-visible) > .hn-toggle__track {
+  box-shadow: 0 0 0 2px var(--color-secondary-50), 0 0 0 4px var(--color-primary-500);
+}
+
+.dark .hn-toggle:has(> .hn-toggle__input:focus-visible) > .hn-toggle__track {
+  box-shadow: 0 0 0 2px var(--color-secondary-900), 0 0 0 4px var(--color-primary-500);
+}
+
+/* sizes */
+.hn-toggle[data-size="sm"] { --hn-toggle-width: 2rem;   --hn-toggle-height: 1rem;    --hn-toggle-thumb: 0.75rem; --hn-toggle-travel: 1rem; }
+.hn-toggle[data-size="md"] { --hn-toggle-width: 2.5rem; --hn-toggle-height: 1.25rem; --hn-toggle-thumb: 1rem;    --hn-toggle-travel: 1.25rem; }
+.hn-toggle[data-size="lg"] { --hn-toggle-width: 3rem;   --hn-toggle-height: 1.5rem;  --hn-toggle-thumb: 1.25rem; --hn-toggle-travel: 1.5rem; }

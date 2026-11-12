@@ -1,4 +1,4 @@
-package hanariu
+package formvalid
 
 import "github.com/hanariu/hanariu/pkg/hanariu"
 
@@ -8,24 +8,15 @@ type FormValidBosons struct {
 }
 
 var formValidStyles = hanariu.Boson{
-	"error": "text-xs text-danger-700/80 dark:text-danger-300/80",
-	"info":  "text-xs text-secondary-600 dark:text-primary-300",
+	"default": "hn-form-valid",
 }
 
 templ FormValid(props *FormValidBosons) {
 	if len(props.Error) > 0 || len(props.Info) > 0 {
 		if len(props.Error) > 0 {
-			<span class={ getFormValidClasses(props.Error) }>{ props.Error }</span>
+			<span class={ formValidStyles["default"] } data-error>{ props.Error }</span>
 		} else {
-			<span class={ getFormValidClasses("") }>{ props.Info }</span>
+			<span class={ formValidStyles["default"] }>{ props.Info }</span>
 		}
-	}
-}
-
-func getFormValidClasses(err string) string {
-	if len(err) > 0 {
-		return formValidStyles["error"]
-	} else {
-		return formValidStyles["info"]
 	}
 }

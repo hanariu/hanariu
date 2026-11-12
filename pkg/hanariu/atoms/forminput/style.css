@@ -1,0 +1,82 @@
+/* field: the bordered wrapper around the input */
+.hn-form-input-field {
+  --hn-form-input-border: color-mix(in oklab, var(--color-secondary-400) 80%, transparent);
+  --hn-form-input-focus: var(--color-primary-500);
+  --hn-form-input-ring: var(--color-primary-500);
+
+  appearance: none;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--hn-form-input-border);
+  border-radius: 0.375rem;
+  color: var(--color-secondary-700);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.dark .hn-form-input-field {
+  --hn-form-input-border: color-mix(in oklab, var(--color-primary-700) 80%, transparent);
+  background-color: color-mix(in oklab, var(--color-primary-900) 40%, transparent);
+  color: var(--color-primary-200);
+}
+
+.hn-form-input-field[data-error] {
+  --hn-form-input-border: var(--color-danger-500);
+  --hn-form-input-focus: var(--color-danger-500);
+  --hn-form-input-ring: var(--color-danger-500);
+}
+
+.dark .hn-form-input-field[data-error] {
+  --hn-form-input-border: var(--color-danger-400);
+  --hn-form-input-focus: color-mix(in oklab, var(--color-danger-400) 80%, transparent);
+  --hn-form-input-ring: color-mix(in oklab, var(--color-danger-500) 80%, transparent);
+}
+
+.hn-form-input-field:focus-within {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--hn-form-input-focus);
+  box-shadow: 0 0 0 1px var(--hn-form-input-ring), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+/* input */
+.hn-form-input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--hn-form-input-py) var(--hn-form-input-px);
+  border: 0;
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--hn-form-input-font);
+  line-height: var(--hn-form-input-line);
+}
+
+.hn-form-input::placeholder {
+  color: var(--color-secondary-400);
+  opacity: 1;
+}
+
+.dark .hn-form-input::placeholder {
+  color: var(--color-primary-800);
+}
+
+.hn-form-input:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* sizes */
+.hn-form-input[data-size="sm"] { --hn-form-input-px: 0.5rem;  --hn-form-input-py: 0.5rem;   --hn-form-input-font: 1rem;     --hn-form-input-line: 1.5rem; }
+.hn-form-input[data-size="md"] { --hn-form-input-px: 0.75rem; --hn-form-input-py: 0.625rem; --hn-form-input-font: 1.125rem; --hn-form-input-line: 1.75rem; }
+.hn-form-input[data-size="lg"] { --hn-form-input-px: 1rem;    --hn-form-input-py: 0.75rem;  --hn-form-input-font: 1.25rem;  --hn-form-input-line: 1.75rem; }
+
+@media (min-width: 48rem) {
+  .hn-form-input[data-size="sm"] { --hn-form-input-px: 0.625rem; --hn-form-input-py: 0.375rem; --hn-form-input-font: 0.875rem; --hn-form-input-line: 1.25rem; }
+  .hn-form-input[data-size="md"] { --hn-form-input-px: 0.75rem;  --hn-form-input-py: 0.5rem;   --hn-form-input-font: 1rem;     --hn-form-input-line: 1.5rem; }
+  .hn-form-input[data-size="lg"] { --hn-form-input-px: 1rem;     --hn-form-input-py: 0.75rem;  --hn-form-input-font: 1.125rem; --hn-form-input-line: 1.75rem; }
+}

@@ -1,0 +1,18 @@
+.hn-separator {
+  height: 0;
+  margin-inline: 0;
+  margin-block: var(--hn-separator-space);
+  border: 0;
+  border-top: 1px solid var(--color-secondary-200);
+}
+
+.dark .hn-separator {
+  border-top-color: color-mix(in oklab, var(--color-primary-400) 20%, transparent);
+}
+
+/* sizes */
+.hn-separator[data-size="xs"] { --hn-separator-space: 0.25rem; }
+.hn-separator[data-size="sm"] { --hn-separator-space: 0.5rem; }
+.hn-separator[data-size="md"] { --hn-separator-space: 0.75rem; }
+.hn-separator[data-size="lg"] { --hn-separator-space: 1rem; }
+.hn-separator[data-size="xl"] { --hn-separator-space: 1.25rem; }

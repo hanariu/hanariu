@@ -1,26 +1,14 @@
-package hanariu
+package formtoggle
 
 import (
 	"github.com/hanariu/hanariu/pkg/hanariu"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
+	toggle "github.com/hanariu/hanariu/pkg/hanariu/protons/toggle"
 )
 
 var formToggleStyles = hanariu.Boson{
-	"default": "flex flex-col",
-	"label":   "text-secondary-800 dark:text-primary-200 font-normal leading-4 pt-0.5 cursor-pointer",
-	"slot":    "-mt-0.5",
-}
-
-var formToggleSlotStyles = hanariu.Boson{
-	"sm": "pl-11",
-	"md": "pl-[52px]",
-	"lg": "pl-[60px]",
-}
-
-var formToggleLabelSizesStyles = hanariu.Boson{
-	"sm": "text-xs",
-	"md": "text-sm",
-	"lg": "text-base",
+	"default": "hn-form-toggle",
+	"label":   "hn-form-toggle__label",
+	"slot":    "hn-form-toggle__slot",
 }
 
 type FormToggleBosons struct {
@@ -33,20 +21,16 @@ type FormToggleBosons struct {
 }
 
 templ FormToggle(props *FormToggleBosons) {
-	<div class={ formToggleStyles["default"] }>
-		@protons.Toggle(&protons.ToggleBosons{Size: props.Size, Checked: props.Checked, Id: props.Id, Attrs: props.Attrs}) {
+	<div class={ formToggleStyles["default"] } data-size={ hanariu.GetTagDefault("Size", props.Size, FormToggleBosons{}) }>
+		@toggle.Toggle(&toggle.ToggleBosons{Size: props.Size, Checked: props.Checked, Id: props.Id, Attrs: props.Attrs}) {
 			if len(props.Label) > 0 {
-				<label for={ props.Id } class={ formToggleStyles["label"] + " " + formToggleLabelSizesStyles[props.Size] }>{ props.Label }</label>
+				<label for={ hanariu.GetTagDefault("Id", props.Id, FormToggleBosons{}) } class={ formToggleStyles["label"] }>{ props.Label }</label>
 			}
 		}
 		if props.Slot {
-			<div class={ getFormToggleClass(props.Size) }>
+			<div class={ formToggleStyles["slot"] }>
 				{ children... }
 			</div>
 		}
 	</div>
-}
-
-func getFormToggleClass(size string) string {
-	return formToggleStyles["slot"] + " " + formToggleSlotStyles[size]
 }

@@ -1,0 +1,36 @@
+.hn-overlay {
+  position: fixed;
+  inset: 0;
+}
+
+.hn-overlay[data-absolute] {
+  position: absolute;
+}
+
+.hn-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-secondary-200);
+  opacity: 0.9;
+}
+
+.dark .hn-overlay__backdrop {
+  background-color: var(--color-primary-800);
+}
+
+/* Alpine x-transition states */
+.hn-overlay--enter {
+  transition: opacity 300ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.hn-overlay--leave {
+  transition: opacity 200ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+.hn-overlay--hidden {
+  opacity: 0;
+}
+
+.hn-overlay--visible {
+  opacity: 1;
+}

@@ -1,0 +1,17 @@
+.hn-form-valid {
+  color: var(--color-secondary-600);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.dark .hn-form-valid {
+  color: var(--color-primary-300);
+}
+
+.hn-form-valid[data-error] {
+  color: color-mix(in oklab, var(--color-danger-700) 80%, transparent);
+}
+
+.dark .hn-form-valid[data-error] {
+  color: color-mix(in oklab, var(--color-danger-300) 80%, transparent);
+}

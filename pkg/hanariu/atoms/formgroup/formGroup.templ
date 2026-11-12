@@ -1,8 +1,6 @@
-package hanariu
+package formgroup
 
-import (
-	"github.com/hanariu/hanariu/pkg/hanariu"
-)
+import "github.com/hanariu/hanariu/pkg/hanariu"
 
 type FormGroupBosons struct {
 	Template string `default:"vertical"`
@@ -10,17 +8,14 @@ type FormGroupBosons struct {
 }
 
 var formGroupStyles = hanariu.Boson{
-	"default":    "grid gap-4",
-	"vertical":   "grid-flow-row",
-	"horizontal": "grid-flow-row sm:grid-flow-col",
+	"default": "hn-form-group",
 }
 
 func FormGroup(props *FormGroupBosons) templ.Component {
-	classes := getFormGroupClasses(props.Template)
-	return hanariu.CreateComponent("div", classes, props.Attrs, false)
-}
-
-func getFormGroupClasses(template string) string {
-	temp := hanariu.GetTagDefault("Template", template, FormGroupBosons{})
-	return formGroupStyles["default"] + " " + formGroupStyles[temp]
+	attrs := make(hanariu.Attrs)
+	for k, v := range props.Attrs {
+		attrs[k] = v
+	}
+	attrs["data-template"] = hanariu.GetTagDefault("Template", props.Template, FormGroupBosons{})
+	return hanariu.CreateComponent("div", formGroupStyles["default"], attrs, false)
 }

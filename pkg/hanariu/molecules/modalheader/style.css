@@ -1,0 +1,115 @@
+.hn-modal-header {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.hn-modal-header[data-orientation="horizontal"] {
+  flex-direction: row;
+}
+
+.hn-modal-header[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+/* hero: icon or image above / next to the content */
+.hn-modal-header__hero[data-center] {
+  display: flex;
+  justify-content: center;
+}
+
+/* close button */
+.hn-modal-header__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.hn-modal-header__close-button {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--color-secondary-700);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hn-modal-header__close-button:hover {
+  color: var(--color-secondary-800);
+}
+
+.hn-modal-header__close-button:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-secondary-50), 0 0 0 4px var(--color-secondary-500);
+}
+
+.dark .hn-modal-header__close-button {
+  color: var(--color-primary-300);
+}
+
+.dark .hn-modal-header__close-button:hover {
+  color: var(--color-primary-100);
+}
+
+.dark .hn-modal-header__close-button:focus {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary-900) 40%, transparent), 0 0 0 4px var(--color-primary-800);
+}
+
+/* visually hidden, still read by screen readers */
+.hn-modal-header__close-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* content: title + message */
+.hn-modal-header__content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hn-modal-header__content[data-center] {
+  text-align: center;
+}
+
+.hn-modal-header__title {
+  padding-right: 2rem;
+  color: var(--color-secondary-900);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.hn-modal-header__content[data-center] .hn-modal-header__title {
+  padding-left: 2rem;
+}
+
+.dark .hn-modal-header__title {
+  color: color-mix(in oklab, var(--color-primary-200) 80%, transparent);
+}
+
+.hn-modal-header__msg {
+  padding-top: 0.25rem;
+  color: var(--color-secondary-900);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.dark .hn-modal-header__msg {
+  color: color-mix(in oklab, var(--color-primary-200) 60%, transparent);
+}

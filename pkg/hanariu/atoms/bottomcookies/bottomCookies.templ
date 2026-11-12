@@ -1,19 +1,20 @@
-package hanariu
+package bottomcookies
 
-import (
-	"github.com/hanariu/hanariu/pkg/hanariu"
-)
+import "github.com/hanariu/hanariu/pkg/hanariu"
 
 var bottomCookiesStyles = hanariu.Boson{
-	"bottomCookies":  "relative w-auto h-auto",
-	"default":        "fixed bottom-0 z-40 w-full",
-	"content":        "absolute bottom-0 shadow-xl justify-items-center justify-center items-center w-full",
-	"slideContainer": "h-auto flex flex-col bg-white dark:bg-primary-900 shadow-xl w-full m-auto",
+	"default": "hn-bottom-cookies",
+	"layer":   "hn-bottom-cookies__layer",
+	"content": "hn-bottom-cookies__content",
+	"sheet":   "hn-bottom-cookies__sheet",
+	"enter":   "hn-bottom-cookies--enter",
+	"hidden":  "hn-bottom-cookies--hidden",
+	"visible": "hn-bottom-cookies--visible",
 }
 
 func bottomCookiesContent() templ.Component {
 	attrs := make(hanariu.Attrs)
-	var bind = "{['data-x-transition:enter']: 'transform transition ease-in-out duration-200 sm:duration-300',['data-x-transition:enter-start']: 'translate-y-full',['data-x-transition:enter-end']: 'translate-y-0',['data-x-transition:leave']: 'transform transition ease-in-out duration-200 sm:duration-300',['data-x-transition:leave-start']: 'translate-y-0',['data-x-transition:leave-end']: 'translate-y-full'"
+	var bind = "{['data-x-transition:enter']: '" + bottomCookiesStyles["enter"] + "',['data-x-transition:enter-start']: '" + bottomCookiesStyles["hidden"] + "',['data-x-transition:enter-end']: '" + bottomCookiesStyles["visible"] + "',['data-x-transition:leave']: '" + bottomCookiesStyles["enter"] + "',['data-x-transition:leave-start']: '" + bottomCookiesStyles["visible"] + "',['data-x-transition:leave-end']: '" + bottomCookiesStyles["hidden"] + "'"
 	bind += "}"
 	attrs["data-x-show"] = "$store.cookies.show === true"
 	attrs["data-x-bind"] = bind
@@ -24,17 +25,17 @@ func bottomCookiesContent() templ.Component {
 templ BottomCookies() {
 	<div
 		data-x-data
-		data-x-bind={ "{['data-x-bind:class']() { $store.cookies.show === true ? 'z-40' : '' }}" }
-		class={ bottomCookiesStyles["bottomCookies"] }
+		data-x-bind={ "{['data-x-bind:data-open']() { return $store.cookies.show === true }}" }
+		class={ bottomCookiesStyles["default"] }
 	>
 		<template data-x-teleport="body">
 			<div
-				class={ bottomCookiesStyles["default"] }
+				class={ bottomCookiesStyles["layer"] }
 				data-x-show={ "$store.cookies.show === true" }
 				data-x-cloak
 			>
 				@bottomCookiesContent() {
-					<div class={ bottomCookiesStyles["slideContainer"] }>
+					<div class={ bottomCookiesStyles["sheet"] }>
 						{ children... }
 					</div>
 				}

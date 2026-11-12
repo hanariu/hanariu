@@ -1,0 +1,19 @@
+.hn-theme-switcher {
+  width: var(--hn-theme-switcher-size);
+  height: var(--hn-theme-switcher-size);
+}
+
+.hn-theme-switcher:hover {
+  cursor: pointer;
+}
+
+.dark .hn-theme-switcher {
+  color: #fff;
+}
+
+/* sizes */
+.hn-theme-switcher[data-size="xs"] { --hn-theme-switcher-size: 1rem; }
+.hn-theme-switcher[data-size="sm"] { --hn-theme-switcher-size: 1.5rem; }
+.hn-theme-switcher[data-size="md"] { --hn-theme-switcher-size: 2rem; }
+.hn-theme-switcher[data-size="lg"] { --hn-theme-switcher-size: 2.5rem; }
+.hn-theme-switcher[data-size="xl"] { --hn-theme-switcher-size: 3rem; }

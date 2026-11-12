@@ -1,0 +1,8 @@
+/* calendar icon inside the input field */
+.hn-form-picker-date__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  cursor: pointer;
+}

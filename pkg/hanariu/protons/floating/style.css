@@ -1,0 +1,7 @@
+.hn-floating {
+  position: relative;
+}
+
+.hn-floating[data-type="dropdown"] {
+  z-index: 10;
+}

@@ -1,8 +1,6 @@
-package hanariu
+package formlabel
 
-import (
-	"github.com/hanariu/hanariu/pkg/hanariu"
-)
+import "github.com/hanariu/hanariu/pkg/hanariu"
 
 type FormLabelBosons struct {
 	Text     string
@@ -12,24 +10,15 @@ type FormLabelBosons struct {
 }
 
 var formLabelStyles = hanariu.Boson{
-	"default":  "block text-sm font-normal text-secondary-700 dark:text-primary-300",
-	"optional": "text-xs font-normal text-secondary-700 dark:text-primary-200",
-	"pointer":  "cursor-pointer",
+	"default":  "hn-form-label",
+	"optional": "hn-form-label__optional",
 }
 
 templ FormLabel(props *FormLabelBosons) {
-	<label class={ getFormLabelClasses(props.Pointer) } for={ props.For }>
+	<label class={ formLabelStyles["default"] } for={ props.For } data-pointer?={ props.Pointer }>
 		{ props.Text }
 		if len(props.Optional) > 0 {
 			<span class={ formLabelStyles["optional"] }>{ props.Optional }</span>
 		}
 	</label>
-}
-
-func getFormLabelClasses(pointer bool) string {
-	var formLabelClasses = formLabelStyles["default"]
-	if pointer {
-		formLabelClasses += " " + formLabelStyles["pointer"]
-	}
-	return formLabelClasses
 }

@@ -1,0 +1,35 @@
+.hn-icon-button {
+  --hn-icon-button-size: var(--hn-icon-button-mobile);
+
+  width: var(--hn-icon-button-size);
+  height: var(--hn-icon-button-size);
+  margin-left: var(--hn-icon-button-inset);
+  margin-right: var(--hn-icon-button-gap);
+  fill: currentColor;
+}
+
+.hn-icon-button[data-reverse] {
+  margin-left: var(--hn-icon-button-gap);
+  margin-right: var(--hn-icon-button-inset);
+}
+
+.hn-icon-button[data-icononly] {
+  margin: 0;
+}
+
+/* sizes: mobile size, desktop size (>= 48rem), outer inset and gap to the label */
+.hn-icon-button[data-size="xs"] { --hn-icon-button-mobile: 0.875rem; --hn-icon-button-desktop: 0.75rem;  --hn-icon-button-inset: -0.125rem; --hn-icon-button-gap: 0.375rem; }
+.hn-icon-button[data-size="sm"] { --hn-icon-button-mobile: 1rem;     --hn-icon-button-desktop: 0.875rem; --hn-icon-button-inset: -0.125rem; --hn-icon-button-gap: 0.5rem; }
+.hn-icon-button[data-size="md"] { --hn-icon-button-mobile: 1.5rem;   --hn-icon-button-desktop: 1rem;     --hn-icon-button-inset: -0.25rem;  --hn-icon-button-gap: 0.5rem; }
+.hn-icon-button[data-size="lg"] { --hn-icon-button-mobile: 1.75rem;  --hn-icon-button-desktop: 1.25rem;  --hn-icon-button-inset: -0.25rem;  --hn-icon-button-gap: 0.75rem; }
+.hn-icon-button[data-size="xl"] { --hn-icon-button-mobile: 2rem;     --hn-icon-button-desktop: 1.5rem;   --hn-icon-button-inset: -0.25rem;  --hn-icon-button-gap: 0.75rem; }
+
+.hn-icon-button[data-icononly][data-size="xs"] { --hn-icon-button-mobile: 1.25rem; --hn-icon-button-desktop: 1rem; }
+.hn-icon-button[data-icononly][data-size="sm"] { --hn-icon-button-mobile: 1.25rem; --hn-icon-button-desktop: 1.25rem; }
+.hn-icon-button[data-icononly][data-size="md"] { --hn-icon-button-mobile: 1.5rem;  --hn-icon-button-desktop: 1.25rem; }
+.hn-icon-button[data-icononly][data-size="lg"] { --hn-icon-button-mobile: 1.75rem; --hn-icon-button-desktop: 1.5rem; }
+.hn-icon-button[data-icononly][data-size="xl"] { --hn-icon-button-mobile: 1.75rem; --hn-icon-button-desktop: 1.5rem; }
+
+@media (min-width: 48rem) {
+  .hn-icon-button { --hn-icon-button-size: var(--hn-icon-button-desktop); }
+}

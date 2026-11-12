@@ -1,8 +1,8 @@
-package hanariu
+package formcheckbox
 
 import (
 	"github.com/hanariu/hanariu/pkg/hanariu"
-	protons "github.com/hanariu/hanariu/pkg/hanariu/protons"
+	checkbox "github.com/hanariu/hanariu/pkg/hanariu/protons/checkbox"
 )
 
 type FormCheckboxBosons struct {
@@ -11,15 +11,22 @@ type FormCheckboxBosons struct {
 	Attrs   hanariu.Attrs
 }
 
+var formCheckboxStyles = hanariu.Boson{
+	"default": "hn-form-checkbox",
+}
+
 templ FormCheckbox(props *FormCheckboxBosons) {
-	<div class="flex items-top gap-3">
-		@protons.Checkbox(&protons.CheckboxBosons{Attrs: getFormCheckboxAttrs(props), Error: props.Error})
+	<div class={ formCheckboxStyles["default"] }>
+		@checkbox.Checkbox(&checkbox.CheckboxBosons{Attrs: getFormCheckboxAttrs(props), Error: props.Error})
 		{ children... }
 	</div>
 }
 
 func getFormCheckboxAttrs(props *FormCheckboxBosons) hanariu.Attrs {
-	attrs := props.Attrs
+	attrs := make(hanariu.Attrs)
+	for k, v := range props.Attrs {
+		attrs[k] = v
+	}
 	if props.Checked {
 		attrs["checked"] = ""
 	}
