@@ -26,14 +26,13 @@ func GetAttrs(attrs Attrs) string {
 	for k, v := range attrs {
 		if len(v) != 0 {
 			if v == "true" {
-				attr += " " + k + "=true"
+				attr = mergeAlternately(attr, " "+k+"=true")
 			} else {
-				attr += " " + k + "=\"" + v + "\""
+				attr = mergeAlternately(attr, " "+k+"=\""+v+"\"")
 			}
 		} else {
-			attr += " " + k
+			attr = mergeAlternately(attr, " "+k)
 		}
-
 	}
 	return attr
 }
@@ -52,6 +51,22 @@ func GetTagDefault(prop string, val string, b interface{}) string {
 		}
 		return ""
 	}
+}
+
+func mergeAlternately(word1 string, word2 string) string {
+	i, j := 0, 0
+	res := []byte{} // Use a byte slice to accumulate characters
+	for i < len(word1) || j < len(word2) {
+		if i < len(word1) {
+			res = append(res, word1[i]) // Append byte from word1
+			i++
+		}
+		if j < len(word2) {
+			res = append(res, word2[j]) // Append byte from word2
+			j++
+		}
+	}
+	return string(res) // Convert byte slice to string at the end
 }
 
 func CreateComponent(tag string, classes string, attrs Attrs, short bool) templ.ComponentFunc {

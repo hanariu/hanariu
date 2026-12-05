@@ -82,6 +82,7 @@ func ModuleDir(appDir, module string) (string, error) {
 	if m.Dir == "" {
 		return "", fmt.Errorf("module %s has no source directory (run `go mod download %s`)", module, module)
 	}
+	println(m.Dir)
 	return m.Dir, nil
 }
 
@@ -243,7 +244,9 @@ func ImportEntry(styles []string, baseDir string) (string, error) {
 		} else {
 			p = filepath.ToSlash(p)
 		}
-		b.WriteString("@import " + strconv.Quote(p) + ";\n")
+		b.WriteString("@import ")
+		b.WriteString(strconv.Quote(p))
+		b.WriteString(";\n")
 	}
 	return b.String(), nil
 }
@@ -262,7 +265,9 @@ func Bundle(styles []string, moduleDir string) (string, error) {
 		if rel, err := filepath.Rel(moduleDir, css); err == nil {
 			name = path.Clean(filepath.ToSlash(rel))
 		}
-		b.WriteString("\n/* " + name + " */\n")
+		b.WriteString("\n/* ")
+		b.WriteString(name)
+		b.WriteString(" */\n")
 		b.Write(data)
 		if len(data) > 0 && data[len(data)-1] != '\n' {
 			b.WriteByte('\n')
